@@ -1,0 +1,21 @@
+{
+  "name": "before-you-say-yes",
+  "version": "7.0.1",
+  "private": true,
+  "description": "Volume 7: Before You Say Yes (A System for Wealth That Lasts)",
+  "author": "0xABADDEED",
+  "scripts": {
+    "icons": "python3 scripts/gen_v7_assets.py",
+    "visuals": "python3 scripts/gen_v7_visuals_expansion.py",
+    "docx": "node scripts/build_v7_book.js",
+    "pdf": "libreoffice --headless --convert-to pdf --outdir build build/before_you_say_yes.docx",
+    "covers": "python3 scripts/gen_v7_packaging.py",
+    "build": "npm run icons && npm run visuals && npm run docx && npm run pdf",
+    "build:quick": "npm run docx && npm run pdf",
+    "dist:gumroad": "node scripts/package_gumroad.js",
+    "dist:kdp": "node scripts/package_kdp.js"
+  },
+  "dependencies": {
+    "docx": "^9.6.1"
+  }
+}
